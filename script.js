@@ -1,205 +1,242 @@
-// Audio Player Functionality
-class AudioPlayer {
-    constructor(button) {
-        this.button = button;
-        this.audioId = button.getAttribute('data-audio');
-        this.audio = document.getElementById(this.audioId);
-        this.progressBar = button.parentElement.querySelector('.progress-bar');
-        this.progressFill = button.parentElement.querySelector('.progress-fill');
-        this.timeDisplay = button.parentElement.querySelector('.time-display');
-        
-        this.init();
-    }
-    
-    init() {
-        // Play/Pause functionality
-        this.button.addEventListener('click', () => this.togglePlay());
-        
-        // Update progress bar
-        this.audio.addEventListener('timeupdate', () => this.updateProgress());
-        
-        // Reset when ended
-        this.audio.addEventListener('ended', () => this.resetPlayer());
-        
-        // Seek functionality
-        this.progressBar.addEventListener('click', (e) => this.seek(e));
-        
-        // Pause other players when this one starts
-        this.audio.addEventListener('play', () => this.pauseOthers());
-    }
-    
-    togglePlay() {
-        if (this.audio.paused) {
-            this.audio.play();
-            this.button.classList.add('playing');
-        } else {
-            this.audio.pause();
-            this.button.classList.remove('playing');
-        }
-    }
-    
-    updateProgress() {
-        const percent = (this.audio.currentTime / this.audio.duration) * 100;
-        this.progressFill.style.width = percent + '%';
-        this.timeDisplay.textContent = this.formatTime(this.audio.currentTime);
-    }
-    
-    resetPlayer() {
-        this.button.classList.remove('playing');
-        this.progressFill.style.width = '0%';
-        this.timeDisplay.textContent = '0:00';
-    }
-    
-    seek(e) {
-        const rect = this.progressBar.getBoundingClientRect();
-        const percent = (e.clientX - rect.left) / rect.width;
-        this.audio.currentTime = percent * this.audio.duration;
-    }
-    
-    pauseOthers() {
-        document.querySelectorAll('audio').forEach(audio => {
-            if (audio !== this.audio) {
-                audio.pause();
-                const otherButton = document.querySelector(`[data-audio="${audio.id}"]`);
-                if (otherButton) {
-                    otherButton.classList.remove('playing');
-                }
-            }
-        });
-    }
-    
-    formatTime(seconds) {
-        if (isNaN(seconds)) return '0:00';
-        const mins = Math.floor(seconds / 60);
-        const secs = Math.floor(seconds % 60);
-        return `${mins}:${secs.toString().padStart(2, '0')}`;
-    }
-}
+"use strict";
+{
+  const $ = (id) => document.getElementById(id);
+  const make = (tag, props = {}, ...kids) => {
+    const el = Object.assign(document.createElement(tag), props);
+    el.append(...kids);
+    return el;
+  };
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+  const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>';
+  const clock = (s) => Number.isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00";
 
-// Initialize all audio players
-document.addEventListener('DOMContentLoaded', () => {
-    const playButtons = document.querySelectorAll('.play-button');
-    playButtons.forEach(button => new AudioPlayer(button));
-});
+  /* A row of rounded bars. Each peak is 0 to 1. */
+  const bars = (peaks) => {
+    const rects = peaks.map((p, i) => {
+      const h = Math.max(4, p * 100);
+      return `<rect x="${i * 10 + 2}" y="${((100 - h) / 2).toFixed(1)}" width="6" height="${h.toFixed(1)}"/>`;
+    }).join("");
+    return `<svg class="bars" viewBox="0 0 ${peaks.length * 10} 100" preserveAspectRatio="none" aria-hidden="true">${rects}</svg>`;
+  };
+  /* Speech-like pattern, used as decoration and where a recording has no measured peaks */
+  const pattern = (n, seed = 1) => Array.from({ length: n }, (_, i) =>
+    0.08 + 0.92 * Math.abs(Math.sin(i * 0.13 + seed) * Math.sin(i * 0.71 + seed * 2) * Math.cos(i * 0.037 + seed)));
 
-// Smooth scroll for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            const offset = 80; // Account for fixed nav
-            const targetPosition = target.offsetTop - offset;
-            window.scrollTo({
-                top: targetPosition,
-                behavior: 'smooth'
-            });
-        }
+  /* ---------- Hero wave ---------- */
+  const heroWave = $("heroWave");
+  const narrow = matchMedia("(max-width: 820px)");
+  const drawHero = () => {
+    const first = (window.RECORDINGS || []).find((r) => r.peaks);
+    let peaks = first ? first.peaks : pattern(120, 1.3);
+    if (narrow.matches) peaks = peaks.slice(0, 48);
+    heroWave.setAttribute("viewBox", `0 0 ${peaks.length * 10} 100`);
+    heroWave.innerHTML = bars(peaks);
+  };
+  drawHero();
+  narrow.addEventListener("change", drawHero);
+
+  /* ---------- Menu ---------- */
+  const nav = document.querySelector(".nav");
+  const menu = document.querySelector(".menu");
+  const setMenu = (open) => {
+    nav.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", open);
+    menu.textContent = open ? "Close" : "Menu";
+  };
+  menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  $("menu").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menu.focus(); }
+  });
+
+  /* Highlight the section in view. An observer costs nothing while scrolling. */
+  const links = [...$("menu").querySelectorAll("a:not(.pill)")];
+  const spy = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const link = links.find((a) => a.hash === `#${e.target.id}`);
+      if (!link) continue;
+      if (e.isIntersecting) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+  }, { rootMargin: "-45% 0px -54% 0px" });
+  document.querySelectorAll("main > section").forEach((s) => spy.observe(s));
+
+  /* ---------- Player ----------
+     Nothing is downloaded until the visitor presses play, and only one
+     recording exists on the page at a time, so two can never overlap. */
+  const list = window.RECORDINGS || [];
+  const stage = $("stage");
+  const help = $("help");
+  let current = 0;
+  let mode = ""; /* empty until the visitor picks Watch or Listen */
+
+  const canWatch = (r) => Boolean(r.video || r.drive);
+  const modeFor = (r) => r.audio && ((mode || r.start) === "listen" || !canWatch(r)) ? "listen" : "watch";
+
+  const clearStage = () => {
+    stage.querySelectorAll("audio, video").forEach((m) => { m.pause(); m.removeAttribute("src"); m.load(); });
+    stage.replaceChildren();
+    help.replaceChildren();
+  };
+
+  const failed = () => {
+    help.textContent = "This recording didn't load. Check your connection, then press play again.";
+  };
+
+  const showPoster = (r) => {
+    clearStage();
+    const poster = make("button", { type: "button", className: "poster", innerHTML: `${bars(r.peaks || pattern(64, current + 1))}<span class="play">${PLAY}</span>` });
+    poster.setAttribute("aria-label", `Play ${r.title}, ${r.language}`);
+    if (r.poster) {
+      const img = make("img", { src: r.poster, alt: "", loading: "lazy", decoding: "async" });
+      img.addEventListener("error", () => { img.remove(); poster.classList.remove("pictured"); });
+      poster.querySelector(".bars").after(img);
+      poster.classList.add("pictured");
+    }
+    poster.addEventListener("click", () => { play(r); });
+    stage.append(poster);
+  };
+
+  const playDrive = (r) => {
+    const frame = make("iframe", {
+      src: `https://drive.google.com/file/d/${encodeURIComponent(r.drive)}/preview`,
+      title: `${r.title}, ${r.language}`,
+      allow: "autoplay; fullscreen; encrypted-media; picture-in-picture",
+      allowFullscreen: true
     });
-});
+    stage.append(make("p", { className: "loading", textContent: "Loading the video" }), frame);
+    help.append("Video not showing? ", make("a", {
+      href: `https://drive.google.com/file/d/${encodeURIComponent(r.drive)}/view`,
+      target: "_blank", rel: "noopener", textContent: "Open it on Google Drive"
+    }));
+  };
 
-// Contact Form Handling
-const contactForm = document.getElementById('contactForm');
-const formMessage = document.getElementById('formMessage');
+  const playVideo = (r) => {
+    const video = make("video", { src: r.video, controls: true, playsInline: true, preload: "auto" });
+    if (r.poster) video.poster = r.poster;
+    video.addEventListener("error", () => {
+      if (!video.isConnected) return;
+      if (r.drive) { clearStage(); playDrive(r); } else { showPoster(r); failed(); }
+    });
+    stage.append(video);
+    video.focus();
+    video.play().catch(() => {});
+  };
 
-contactForm.addEventListener('submit', async (e) => {
+  const playAudio = (r) => {
+    const audio = make("audio", { src: r.audio, preload: "auto" });
+    const wave = bars(r.peaks || pattern(90, current + 1));
+    const seek = make("div", { className: "seek", innerHTML: wave + wave });
+    const range = make("input", { type: "range", min: 0, max: 100, step: 0.1, value: 0 });
+    range.setAttribute("aria-label", "Position in recording");
+    seek.append(range);
+    const toggle = make("button", { type: "button", className: "toggle" });
+    const at = make("span", { textContent: "0:00" });
+    const total = make("span", { textContent: "0:00" });
+
+    const paint = () => {
+      const share = audio.duration ? audio.currentTime / audio.duration * 100 : 0;
+      range.value = share;
+      seek.style.setProperty("--p", `${share}%`);
+      at.textContent = clock(audio.currentTime);
+      range.setAttribute("aria-valuetext", `${at.textContent} of ${total.textContent}`);
+    };
+    const icon = () => {
+      toggle.innerHTML = audio.paused ? PLAY : PAUSE;
+      toggle.setAttribute("aria-label", audio.paused ? "Play" : "Pause");
+    };
+    toggle.addEventListener("click", () => { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); });
+    range.addEventListener("input", () => {
+      if (audio.duration) { audio.currentTime = range.value / 100 * audio.duration; paint(); }
+    });
+    audio.addEventListener("loadedmetadata", () => { total.textContent = clock(audio.duration); });
+    audio.addEventListener("timeupdate", paint);
+    for (const e of ["play", "pause", "ended"]) audio.addEventListener(e, icon);
+    audio.addEventListener("error", () => { if (audio.isConnected) { showPoster(r); failed(); } });
+
+    icon();
+    stage.append(make("div", { className: "sound" }, toggle, seek, make("div", { className: "clock" }, at, total), audio));
+    toggle.focus({ preventScroll: true });
+    audio.play().catch(() => {});
+  };
+
+  const play = (r) => {
+    clearStage();
+    if (modeFor(r) === "listen") playAudio(r);
+    else if (r.video) playVideo(r);
+    else playDrive(r);
+  };
+
+  const describe = () => {
+    const r = list[current];
+    $("nowTitle").textContent = r.title;
+    $("nowAbout").textContent = `${r.about}. ${r.language}.`;
+    $("modes").hidden = !(r.audio && canWatch(r));
+    $("modes").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === modeFor(r)));
+    $("tracks").querySelectorAll("button").forEach((b) => {
+      if (Number(b.dataset.i) === current) b.setAttribute("aria-current", "true");
+      else b.removeAttribute("aria-current");
+    });
+  };
+
+  if (list.length) {
+    list.forEach((r, i) => {
+      const words = make("span", {}, make("strong", { textContent: r.title }), make("small", { textContent: r.about }));
+      const b = make("button", { type: "button" }, make("i", { innerHTML: PLAY }), words, make("em", { textContent: r.language }));
+      b.dataset.i = i;
+      b.addEventListener("click", () => {
+        current = i;
+        describe();
+        play(r);
+        /* On phones the list sits below the player, so bring the player back into view */
+        const box = stage.getBoundingClientRect();
+        if (box.top < 64 || box.bottom > innerHeight) stage.scrollIntoView({ block: "center" });
+      });
+      $("tracks").append(make("li", {}, b));
+    });
+
+    const languages = ["All", ...new Set(list.map((r) => r.language))];
+    languages.forEach((name) => {
+      const b = make("button", { type: "button", textContent: name });
+      b.setAttribute("aria-pressed", name === "All");
+      b.addEventListener("click", () => {
+        $("filters").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+        [...$("tracks").children].forEach((li, i) => { li.hidden = name !== "All" && list[i].language !== name; });
+      });
+      $("filters").append(b);
+    });
+
+    $("modes").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b || b.getAttribute("aria-pressed") === "true") return;
+      mode = b.dataset.mode;
+      describe();
+      play(list[current]);
+    });
+
+    describe();
+    showPoster(list[0]);
+  }
+
+  /* ---------- Contact form ---------- */
+  const form = $("contactForm");
+  const status = $("formStatus");
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    
-    // Get form data
-    const formData = new FormData(contactForm);
-    const data = Object.fromEntries(formData);
-    
-    // Disable submit button
-    const submitButton = contactForm.querySelector('.submit-button');
-    submitButton.disabled = true;
-    submitButton.textContent = 'Sending...';
-    
-    // Simulate form submission (replace with your actual form handling)
-    // You can use services like Formspree, Netlify Forms, or your own backend
+    const button = form.querySelector("button");
+    button.disabled = true;
+    button.textContent = "Sending";
+    status.textContent = "";
     try {
-        const response = await fetch('https://formspree.io/f/mlgploqv', {
-    method: 'POST',
-    body: formData,
-    headers: {
-        'Accept': 'application/json'
-    }
-});
-
-if (!response.ok) throw new Error('Failed');
-        
-        // Show success message
-        formMessage.textContent = 'Thank you for your message! I\'ll get back to you soon.';
-        formMessage.className = 'form-message success';
-        
-        // Reset form
-        contactForm.reset();
-        
-        // Hide message after 5 seconds
-        setTimeout(() => {
-            formMessage.className = 'form-message';
-        }, 5000);
-        
-    } catch (error) {
-        // Show error message
-        formMessage.textContent = 'Oops! Something went wrong. Please try again or email me directly.';
-        formMessage.className = 'form-message error';
-        
-        // Hide message after 5 seconds
-        setTimeout(() => {
-            formMessage.className = 'form-message';
-        }, 5000);
+      const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      status.textContent = "Thank you, your message was sent. I'll get back to you soon.";
+    } catch {
+      status.textContent = "Your message wasn't sent. Try again, or email me at jackteekgwale@gmail.com.";
     } finally {
-        // Re-enable submit button
-        submitButton.disabled = false;
-        submitButton.textContent = 'Send Message';
+      button.disabled = false;
+      button.textContent = "Send message";
     }
-});
-
-// Active navigation link on scroll
-const sections = document.querySelectorAll('section');
-const navLinks = document.querySelectorAll('.nav-menu a');
-
-window.addEventListener('scroll', () => {
-    let current = '';
-    
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (window.pageYOffset >= sectionTop - 200) {
-            current = section.getAttribute('id');
-        }
-    });
-    
-    navLinks.forEach(link => {
-        link.style.color = '';
-        if (link.getAttribute('href') === `#${current}`) {
-            link.style.color = 'var(--color-accent)';
-        }
-    });
-});
-
-// Add scroll reveal animation for elements
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -100px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
-    });
-}, observerOptions);
-
-// Observe elements for scroll animation
-document.addEventListener('DOMContentLoaded', () => {
-    const animatedElements = document.querySelectorAll('.demo-card, .service-card, .skill-tag');
-    animatedElements.forEach((el, index) => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
-        observer.observe(el);
-    });
-});
+  });
+}

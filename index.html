@@ -1,346 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jack Tee Kgwale - Voice Over Artist</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jack Tee Kgwale, voice over artist</title>
+  <meta name="description" content="Jack Tee Kgwale is a Johannesburg voice over artist working in English and Sepedi. Listen to commercial, narration and character recordings.">
+  <meta property="og:title" content="Jack Tee Kgwale, voice over artist">
+  <meta property="og:description" content="Commercial, narration, character and audiobook voice overs in English and Sepedi.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#121113">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23cf1f37'/%3E%3Cpath d='M8 13v6M13 8v16M19 11v10M24 14v4' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="nav">
-        <div class="nav-container">
-            <a href="#home" class="logo">Jack Tee Kgwale</a>
-            <ul class="nav-menu">
-                <li><a href="#about">About</a></li>
-                <li><a href="#demos">Demos</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="logo" href="#home">Jack Tee Kgwale</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <a href="#listen">Listen</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#clients">Clients</a>
+      <a class="pill" href="#contact">Book me</a>
     </nav>
+  </header>
 
-    <!-- Hero Section -->
+  <main id="main">
     <section id="home" class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">
-                <span class="title-line">Voice Artist</span>
-                <span class="title-line">Bringing Stories</span>
-                <span class="title-line">To Life</span>
-            </h1>
-            <p class="hero-subtitle">Professional voice over services for commercials, narration, and character work</p>
-            <a href="#demos" class="cta-button">Listen to My Work</a>
+      <div class="hero-text">
+        <h1>Bringing stories to life in English and Sepedi</h1>
+        <p>I'm Jack Tee Kgwale, a voice artist in Johannesburg. I voice commercials, narration, characters and audiobooks.</p>
+        <div class="actions">
+          <a class="button" href="#listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Listen to my work</a>
+          <a class="textlink" href="#contact">Book me for a project</a>
         </div>
-        <div class="hero-decoration"></div>
+      </div>
+      <img class="hero-photo" src="images/studio-1024.webp" srcset="images/studio-640.webp 640w, images/studio-1024.webp 1024w" sizes="(max-width: 820px) 100vw, 50vw" width="1024" height="1039" fetchpriority="high" alt="Jack smiling behind a studio microphone, wearing headphones">
+      <svg class="wave" id="heroWave" preserveAspectRatio="none" aria-hidden="true"></svg>
     </section>
 
-    <!-- About Section -->
+    <section id="listen" class="listen">
+      <div class="wrap">
+        <div class="head">
+          <h2>Hear my voice</h2>
+          <div class="filters" id="filters" role="group" aria-label="Filter recordings by language"></div>
+        </div>
+        <div class="player">
+          <div class="screen">
+            <div class="stage" id="stage"></div>
+            <div class="now">
+              <div>
+                <h3 id="nowTitle"></h3>
+                <p id="nowAbout"></p>
+              </div>
+              <div class="modes" id="modes" role="group" aria-label="Watch or listen" hidden>
+                <button type="button" data-mode="watch">Watch</button>
+                <button type="button" data-mode="listen">Listen</button>
+              </div>
+            </div>
+            <p class="help" id="help" role="status"></p>
+          </div>
+          <ul class="tracks" id="tracks"></ul>
+        </div>
+        <noscript><p>Please turn on JavaScript to play the recordings, or email jackteekgwale@gmail.com and I'll send them to you.</p></noscript>
+      </div>
+    </section>
+
     <section id="about" class="about">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-number">01</span>
-                <h2 class="section-title">About Me</h2>
-            </div>
-            <div class="about-content">
-                <div class="about-text">
-                    <p class="lead">I'm a professional voice artist with over 5 years of experience bringing scripts to life in English and Sepedi across multiple genres and styles.</p>
-                    <p>From warm and conversational to authoritative and commanding, I deliver high-quality voice overs that resonate with audiences.</p>
-                    <div class="skills">
-                        <div class="skill-tag">Commercial</div>
-                        <div class="skill-tag">Narration</div>
-                        <div class="skill-tag">Character</div>
-                        <div class="skill-tag">Audiobook</div>
- 
-                    </div>
-                </div>
-                <!-- Photo Gallery -->
-                <div class="about-gallery">
-                    <div class="gallery-main">
-                        <img src="./images/IMG_2211.png" alt="Jack Tee Kgwale" onerror="this.style.display='none'">
-                    </div>
-                    <div class="gallery-secondary">
-                        <div class="gallery-small">
-                            <img src="./images/IMG_4657.jpg" alt="Jack Tee Kgwale" onerror="this.style.display='none'">
-                        </div>
-                        <div class="gallery-small">
-                            <img src="./images/IMG_8650.jpg" alt="Jack Tee Kgwale" onerror="this.style.display='none'">
-                        </div>
-                    </div>
-                </div>
- 
-            </div>
+      <div class="wrap about-grid">
+        <div>
+          <h2>Over 5 years behind the mic</h2>
+          <p class="lead">I'm a professional voice artist with over 5 years of experience bringing scripts to life in English and Sepedi across multiple genres and styles.</p>
+          <p>From warm and conversational to authoritative and commanding, I deliver high-quality voice overs that resonate with audiences.</p>
         </div>
+        <img class="p1" src="images/portrait-960.webp" srcset="images/portrait-480.webp 480w, images/portrait-960.webp 960w" sizes="(max-width: 820px) 60vw, 360px" width="960" height="1200" loading="lazy" decoding="async" alt="Jack at a restaurant table, smiling">
+        <img class="p2" src="images/event-960.webp" srcset="images/event-480.webp 480w, images/event-960.webp 960w" sizes="(max-width: 820px) 60vw, 360px" width="960" height="738" loading="lazy" decoding="async" alt="Jack in a checked blazer at an event">
+      </div>
     </section>
 
-    <!-- Demos Section -->
-    <section id="demos" class="demos">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-number">02</span>
-                <h2 class="section-title">Demo Reels</h2>
-            </div>
-            <div class="demo-grid">
-<!-- Video Card 1 — Kalu -->
-<div class="video-card">
-    <div class="video-wrapper">
-        <iframe 
-            src="https://drive.google.com/file/d/14qCT4QaZETUWU7ViwpbkkCXiesPioll3/preview"
-            style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen>
-        </iframe>
-    </div>
-    <div class="video-info">
-        <h3 class="video-title">Commercial Reel (Sepedi)</h3>
-        <p class="video-description">TV and radio commercial samples showcasing range and tone</p>
-    </div>
-</div>
-
-                        <!-- Video Card 2 — Wild Impact -->
-            <div class="video-card">
-                <div class="video-wrapper">
-                    <iframe 
-                        src="https://drive.google.com/file/d/1Facn-Z8JvSsmiWR88MCDEX7Ycz2Arf9b/preview"
-                        style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen>
-                    </iframe>
-                </div>
-                <div class="video-info">
-                    <h3 class="video-title">Commercial Reel (Sepedi)</h3>
-                    <p class="video-description">TV and radio commercial samples showcasing range and tone</p>
-                </div>
-            </div>
-
-                        <!-- Video Card 3 — Wild Impact -->
-            <div class="video-card">
-                <div class="video-wrapper">
-                    <iframe 
-                        src="https://drive.google.com/file/d/1taXzh8V9ueNjQ6bo3k4FuwJxw1lYnmZm/preview"
-                        style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen>
-                    </iframe>
-                </div>
-                <div class="video-info">
-                    <h3 class="video-title">Commercial Reel (Sepedi)</h3>
-                    <p class="video-description">TV and radio commercial samples showcasing range and tone</p>
-                </div>
-            </div>
- 
-            <!-- Video Card 4 — Wild Impact -->
-            <div class="video-card">
-                <div class="video-wrapper">
-                    <iframe 
-                        src="https://drive.google.com/file/d/1tVVpkhfVoAkTW0T4A2xafTuxpThyqTza/preview"
-                        style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen>
-                    </iframe>
-                </div>
-                <div class="video-info">
-                    <h3 class="video-title">Narration Reel (English)</h3>
-                    <p class="video-description">Documentary and corporate narration samples</p>
-                </div>
-            </div>
-
-            <!-- Video Card 5 -->
-            <div class="video-card">
-                <div class="video-wrapper">
-                    <iframe 
-                        src="https://drive.google.com/file/d/1GiMGdyYkFNYJAV32P-RCR8IU3pM9XxyY/preview"
-                        style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen>
-                    </iframe>
-                </div>
-                <div class="video-info">
-                    <h3 class="video-title">Character Narration (English)</h3>
-                    <p class="video-description">Character voice samples</p>
-                </div>
-            </div>
-                        <!-- Video Card 6 -->
-            <div class="video-card">
-                <div class="video-wrapper">
-                    <iframe 
-                        src="https://drive.google.com/file/d/15RJelBHD6_JwvJtXJUQH-k9rW36r93Al/preview"
-                        style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen>
-                    </iframe>
-                </div>
-                <div class="video-info">
-                    <h3 class="video-title">Narration Video (English)</h3>
-                    <p class="video-description">Leading Character voice/video samples</p>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-    <!-- Services Section -->
     <section id="services" class="services">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-number">03</span>
-                <h2 class="section-title">Services</h2>
-            </div>
-            <div class="services-grid">
-                <div class="service-card">
-                    <h3 class="service-title">Commercial Work</h3>
-                    <p class="service-description">Radio, TV, and digital advertising spots</p>
-                    <ul class="service-features">
-                        <li>Up to 30 & 60 seconds</li>
-                        <li>Broadcast quality audio</li>
-                        <li>24-48 hour turnaround</li>
-                        <li>2 rounds of revisions</li>
-                    </ul>
-                </div>
-
-                <div class="service-card">
-                    <h3 class="service-title">Narration</h3>
-                    <p class="service-description">Corporate videos, documentaries, and explainers</p>
-                    <ul class="service-features">
-                        <li>Professional narration</li>
-                        <li>Clean, edited audio</li>
-                        <li>48-72 hour turnaround</li>
-                        <li>Includes pickups</li>
-                    </ul>
-                </div>
-
-                <div class="service-card">
-                    <h3 class="service-title">Audiobook</h3>
-                    <p class="service-description">Educational content and training modules</p>
-                    <ul class="service-features">
-                        <li>Clear, engaging delivery</li>
-                        <li>Pronunciation research</li>
-                        <li>Flexible scheduling</li>
-                        <li>Volume discounts available</li>
-
-                    </ul>
-                </div>
-            </div>
+      <div class="wrap">
+        <h2>What I can voice for you</h2>
+        <div class="rows">
+          <article>
+            <h3>Commercials</h3>
+            <p>Radio, TV and digital advertising spots, up to 30 and 60 seconds.</p>
+            <ul><li>Broadcast quality audio</li><li>2 rounds of revisions</li></ul>
+            <p class="time"><strong>24 to 48</strong> hour turnaround</p>
+          </article>
+          <article>
+            <h3>Narration</h3>
+            <p>Corporate videos, documentaries and explainers.</p>
+            <ul><li>Clean, edited audio</li><li>Pickups included</li></ul>
+            <p class="time"><strong>48 to 72</strong> hour turnaround</p>
+          </article>
+          <article>
+            <h3>Audiobooks</h3>
+            <p>Audiobooks, educational content and training modules.</p>
+            <ul><li>Clear, engaging delivery</li><li>Pronunciation research</li><li>Volume discounts available</li></ul>
+            <p class="time"><strong>Flexible</strong> scheduling</p>
+          </article>
         </div>
+      </div>
     </section>
 
-        <!-- Brands/Clients Section -->
-    <section id="brands" class="brands">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Trusted By</h2>
-            </div>
-            <p class="brands-intro">I've had the privilege of working with brands and organizations across various industries</p>
-            
-            <div class="brands-grid">
-                <!-- Brand Logo 1 -->
-                <div class="brand-card">
-                    <div class="brand-logo">
-                        <img src="images/Kalu.jpg" alt="Brand Name" onerror="this.parentElement.innerHTML='<span class=brand-placeholder>BRAND<br>LOGO</span>'">
-                    </div>
-                </div>
-                
-                <!-- Brand Logo 2 -->
-                <div class="brand-card">
-                    <div class="brand-logo">
-                        <img src="images/Sanofi.jpg" alt="Brand Name" onerror="this.parentElement.innerHTML='<span class=brand-placeholder>BRAND<br>LOGO</span>'">
-                    </div>
-                </div>
-                
-                <!-- Brand Logo 3 -->
-                <div class="brand-card">
-                    <div class="brand-logo">
-                        <img src="images/Mphahlele.png" alt="Brand Name" onerror="this.parentElement.innerHTML='<span class=brand-placeholder>BRAND<br>LOGO</span>'">
-                    </div>
-                </div>
-                
-                <!-- Brand Logo 4 -->
-                <div class="brand-card">
-                    <div class="brand-logo">
-                        <img src="images/WildImpact.jpg" alt="Brand Name" onerror="this.parentElement.innerHTML='<span class=brand-placeholder>BRAND<br>LOGO</span>'">
-                    </div>
-                </div>
-                
-                <!-- Brand Logo 5 -->
-                <div class="brand-card">
-                    <div class="brand-logo">
-                        <img src="images/947.png" alt="Brand Name" onerror="this.parentElement.innerHTML='<span class=brand-placeholder>BRAND<br>LOGO</span>'">
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section id="clients" class="clients">
+      <div class="wrap">
+        <h2>Brands I've worked with</h2>
+        <ul>
+          <li><img src="images/kalu-media.webp" width="440" height="423" loading="lazy" decoding="async" alt="Kalu Media"></li>
+          <li><img src="images/sanofi.webp" width="440" height="209" loading="lazy" decoding="async" alt="Sanofi South Africa"></li>
+          <li><img src="images/mphahlele-fm.webp" width="203" height="52" loading="lazy" decoding="async" alt="Mphahlele FM 90.9"></li>
+          <li><img src="images/wild-impact.webp" width="240" height="195" loading="lazy" decoding="async" alt="Wild Impact"></li>
+          <li class="pink"><img src="images/947.webp" width="225" height="225" loading="lazy" decoding="async" alt="947"></li>
+        </ul>
+      </div>
     </section>
 
-    <!-- Contact Section -->
     <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-number">04</span>
-                <h2 class="section-title">Get In Touch</h2>
-            </div>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <p class="contact-lead">Ready to start your project? Let's discuss how my voice can bring your vision to life.</p>
-                    <div class="contact-details">
-                        <div class="contact-item">
-                            <span class="contact-label">Email</span>
-                            <a href="mailto:jackteekgwale@gmail.com" class="contact-link">jackteekgwale@gmail.com</a>
-                        </div>
-                        <div class="contact-item">
-                            <span class="contact-label">Phone</span>
-                            <a href="tel:+27714778448" class="contact-link">+27 71 477 8448</a>
-                        </div>
-                        <div class="contact-item">
-                            <span class="contact-label">Location</span>
-                            <span class="contact-text">Johannesburg, South Africa</span>
-                        </div>
-                    </div>
-                </div>
-                <form class="contact-form" id="contactForm">
-                    <div class="form-group">
-                        <label for="name">Name</label>
-                        <input type="text" id="name" name="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="project">Project Type</label>
-                        <select id="project" name="project" required>
-                            <option value="">Select a service</option>
-                            <option value="commercial">Commercial</option>
-                            <option value="narration">Narration</option>
-                            <option value="elearning">Audiobook</option>
-                            <option value="other">Other</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" required></textarea>
-                    </div>
-                    <button type="submit" class="submit-button">Send Message</button>
-                    <div id="formMessage" class="form-message"></div>
-                </form>
-            </div>
+      <div class="wrap contact-grid">
+        <div>
+          <h2>Tell me about your project</h2>
+          <p class="lead">Let's discuss how my voice can bring your vision to life.</p>
+          <address>
+            <a href="mailto:jackteekgwale@gmail.com">jackteekgwale@gmail.com</a>
+            <a href="tel:+27714778448">+27 71 477 8448</a>
+            <span>Johannesburg, South Africa</span>
+          </address>
         </div>
+        <form id="contactForm" action="https://formspree.io/f/mlgploqv" method="POST">
+          <label for="name">Name<input id="name" name="name" autocomplete="name" required></label>
+          <label for="email">Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+          <label class="full" for="project">What do you need?
+            <select id="project" name="project" required>
+              <option value="">Choose a service</option>
+              <option>Commercial</option>
+              <option>Narration</option>
+              <option>Audiobook</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label class="full" for="message">Message<textarea id="message" name="message" rows="5" required></textarea></label>
+          <input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="button" type="submit">Send message</button>
+          <p id="formStatus" role="status"></p>
+        </form>
+      </div>
     </section>
+  </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Jack Tee Kgwale. All rights reserved.</p>
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/jack-kgwale-60190b219" class="social-link">LinkedIn</a>
-                <a href="https://x.com/JackTee_" class="social-link">Twitter</a>
-                <a href="https://www.instagram.com/jackteekgwale" class="social-link">Instagram</a>
-            </div>
-        </div>
-    </footer>
+  <footer>
+    <p>&copy; 2026 Jack Tee Kgwale. All rights reserved.</p>
+    <nav aria-label="Social media">
+      <a href="https://www.linkedin.com/in/jack-kgwale-60190b219">LinkedIn</a>
+      <a href="https://x.com/JackTee_">X</a>
+      <a href="https://www.instagram.com/jackteekgwale">Instagram</a>
+    </nav>
+  </footer>
 
-    <script src="script.js"></script>
+  <script src="recordings.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
