@@ -113,7 +113,7 @@ button { cursor: pointer; }
 .time strong { display: block; font: 400 34px/1.2 Anton, Impact, sans-serif; }
 
 /* Clients */
-.clients ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 40px; }
+.clients ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
 .clients li { display: grid; place-items: center; height: 160px; padding: 20px; border: 1px solid #d9d8e6; border-radius: 18px; }
 .clients img { width: auto; max-height: 112px; }
 .clients .pink { background: #ff3399; border-color: #ff3399; }
@@ -156,10 +156,9 @@ footer a { padding: 10px 0; }
   .about-grid { grid-template-columns: 1fr 1fr; }
   .about-grid > div { grid-column: 1 / -1; }
   .about .p2 { margin-top: 36px; } .about .p1 { margin-bottom: 36px; }
-  .clients ul { grid-template-columns: repeat(6, 1fr); gap: 12px; }
-  .clients li { grid-column: span 2; height: 124px; padding: 14px; }
+  .clients ul { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .clients li { height: 124px; padding: 14px; }
   .clients img { max-height: 92px; }
-  .clients li:nth-child(-n+2) { grid-column: span 3; }
   .contact-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 520px) {
@@ -202,3 +201,4 @@ h3 { font-size: 26px; }
   .hero-text { position: relative; z-index: 1; padding-bottom: 150px; }
   .about-grid { grid-template-columns: 1fr 1fr 1.25fr; } .about-grid > div { order: 3; }
 }
+.clients .green { background: #036149; border-color: #036149; }

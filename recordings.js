@@ -19,6 +19,10 @@
   audio, visitors get a Watch / Listen switch.
 */
 window.RECORDINGS = [
+  { title: "Nedbank on Thobela FM", about: "Recorded at Joe Public", language: "Sepedi",
+    video: "media/nedbank-thobela-fm.mp4", audio: "media/nedbank-thobela-fm.mp3", poster: "media/nedbank-thobela-fm.webp",
+    start: "listen",
+    peaks: [0.45,0.46,0.48,0.44,0.51,0.48,0.42,0.53,0.85,0.49,0.64,0.51,0.59,0.6,0.47,0.48,0.4,0.43,0.38,0.48,0.46,0.54,0.44,0.45,0.4,0.37,0.5,0.45,0.46,0.56,0.41,0.52,0.51,0.47,0.42,0.51,0.57,0.54,0.5,0.56,0.42,0.36,0.5,0.62,0.51,0.45,0.48,0.53,0.5,0.45,0.58,0.53,0.4,0.53,0.53,0.87,0.76,0.66,0.5,0.55,0.44,0.51,0.4,0.53,0.48,0.48,0.46,0.57,0.54,0.49,0.53,0.47,0.48,0.46,0.56,0.53,0.44,0.55,0.46,0.51,0.5,0.52,0.51,0.5,0.61,0.7,0.61,1.0,0.25,0.04] },
   { title: "Kalu Media commercial", about: "Commercial sample", language: "Sepedi",
     video: "media/kalu-media.mp4", audio: "media/kalu-media.mp3", poster: "media/kalu-media.webp",
     drive: "14qCT4QaZETUWU7ViwpbkkCXiesPioll3", start: "listen",
